@@ -1,14 +1,18 @@
-import os
+"""Write the competition entry to the required output file."""
 
-LINE = "Carrots worked, Mama, I can already see you hidin' more carrots."
+from pathlib import Path
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE)
+ENTRY = "Carrots worked, Mama, I can already see you hidin' more carrots."
+
+
+def write_entry() -> None:
+    """Create the output directory and write the entry text."""
+    output_dir = Path("/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
